@@ -1,0 +1,16 @@
+services:
+  postgres_db:
+    image: postgis/postgis:15-3.3
+    container_name: helsinki_postgis_container
+    environment:
+      - POSTGRES_USER: postgres_user
+      - POSTGRES_PASSWORD: IamDavid123
+      - POSTGRES_DB: helsinki_urban_db
+    ports:
+      -"5432:5432"
+    volumes:
+      -pgdata:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  pgdata:
